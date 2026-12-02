@@ -4,6 +4,7 @@
 \usepackage[a4paper,margin=25mm]{geometry}
 \usepackage{amsmath,amssymb,amsthm}
 \usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{1em}
 \hypersetup{pdftitle={The fifteen-point case and a sparse range for Wiesner's powerset partition game},pdfauthor={Zhang Weizhi}}
 \newtheorem{theorem}{Theorem}
 \newtheorem{lemma}{Lemma}
@@ -320,7 +321,7 @@ $Q=V\setminus(\{x\}\cup T)$ from shattered pairs. Each corresponding
 prefix is reachable. Two disjoint residuals would give two
 reachable prefixes covering $V$, and extending them to terminal
 sets would contradict $q=3$. For a fixed $d=|T|$ the residuals have
-size $s=14-d$. When $2s\le15$, the Erdős--Ko--Rado theorem~\cite{ekr}
+size $s=14-d$. When $2s\le15$, the Erd\H{o}s--Ko--Rado theorem~\cite{ekr}
 bounds their number by $\binom{14}{s-1}$. For each residual, its
 complement has $d+1$ possible marked starts. Thus the contribution
 of size $d$ to the upper bound on $W^\circ$ is at most the smaller
@@ -416,9 +417,11 @@ Run \texttt{python3 verify\_fifteen.py} for the fifteen-point certificate. The o
 points and tests additional partitions through eight. It searches
 the reachable states using the original move rule and compares the
 witness counts, shattered sets, and rank sums. All checks use
-integer arithmetic. The covering-based criterion can be tested as
-$m^{2^{q+1}} M^{q+1}\le 2^{n2^q}$, obtained by multiplying the logarithmic
-inequality by $2^{q+1}$ and exponentiating base $2$.
+integer arithmetic. Multiplying the covering criterion by $2^{q+1}$ and
+exponentiating base $2$ gives the exact test
+\[
+ m^{2^{q+1}} M^{q+1}\le 2^{n2^q}.
+\]
 
 Zhang Weizhi initiated and directed the investigation. OpenAI Codex
 developed the argument, wrote and ran the verifier, and drafted the
@@ -429,7 +432,7 @@ checking. Independent human review has not been recorded.
 \bibitem{wiesner} F. Wiesner, \emph{Improved conjecture about partitions of the powerset without the empty set}, MathOverflow question 455120, 2023. \href{https://mathoverflow.net/questions/455120}{Question}.
 \bibitem{bd} A. Brace and D. E. Daykin, \emph{A finite set covering theorem}, Bulletin of the Australian Mathematical Society 5 (1971), 197--202. \href{https://doi.org/10.1017/S0004972700047067}{DOI}.
 \bibitem{fourteen} W. Zhang, \emph{The fourteen-point case of the powerset partition game}, 2026. \href{https://github.com/Thaumy810975/powerset-partition-game-fourteen/tree/36358632c6afc05950164a4bfaecbc353f1fc104}{Proof and certificate}.
-\bibitem{ekr} P. Erdős, C. Ko and R. Rado, \emph{Intersection theorems for systems of finite sets}, Quarterly Journal of Mathematics 12 (1961), 313--320. \href{https://doi.org/10.1093/qmath/12.1.313}{DOI}.
+\bibitem{ekr} P. Erd\H{o}s, C. Ko and R. Rado, \emph{Intersection theorems for systems of finite sets}, Quarterly Journal of Mathematics 12 (1961), 313--320. \href{https://doi.org/10.1093/qmath/12.1.313}{DOI}.
 \bibitem{harris} T. E. Harris, \emph{A lower bound for the critical probability in a certain percolation process}, Proceedings of the Cambridge Philosophical Society 56 (1960), 13--20. \href{https://doi.org/10.1017/S0305004100034241}{DOI}.
 \end{thebibliography}
 \end{document}
