@@ -1,0 +1,2 @@
+Three terminals: 960 profiles, 49,585 admissible pairs.
+PASS: all remaining fifteen-point cases.

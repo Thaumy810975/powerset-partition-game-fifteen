@@ -1,0 +1,435 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={The fifteen-point case and a sparse range for Wiesner's powerset partition game},pdfauthor={Zhang Weizhi}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{The fifteen-point case and a sparse range for Wiesner's powerset partition game}
+\author{Zhang Weizhi\\Capital Medical University}
+\date{2 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+In Wiesner's powerset partition game, the nonempty subsets of an
+$n$-point set are partitioned into $m$ blocks. We prove that a
+legal terminal play activates at least $\lceil m/2\rceil$ blocks
+whenever $m^4\le 2^{n+1}$. We also settle the game on fifteen points using an exact certificate over 960 types of three-terminal covers. A bound of Brace and Daykin gives a
+stronger sufficient condition in terms of the minimum number
+of reachable terminal sets covering the ground set.
+\end{abstract}
+
+\section{Game and results}
+
+Let $V$ be a finite nonempty set of size $n$. A partition of its nonempty
+subsets into $m\ge1$ nonempty blocks is given. Choose a first point from $V$.
+At any stage let $P$ be the set of chosen points. A block is active if
+one of its members meets $P$. A legal later move chooses a point from a
+member of an active block that is disjoint from $P$. A reachable set is the
+set of chosen points of a legal play prefix. Each move increases its size
+by one, so every reachable set extends to a reachable terminal set, at
+which no move remains. The score is the number of active blocks. Wiesner
+asks whether some terminal score is at least $\lceil m/2\rceil$~\cite{wiesner}.
+
+Let $q$ be the fewest reachable terminal sets whose union is $V$.
+Every point may be chosen first, so some reachable terminal set
+contains it and $1\le q\le n$.
+
+\begin{theorem}\label{thm:main}
+If $m^4\le 2^{n+1}$, some terminal score is at least $\lceil m/2\rceil$.
+More precisely, if $q\le2$ this conclusion always holds. If $q\ge3$,
+put $M=(q+1)2^{n-q}$. The conclusion holds whenever
+\[
+ \log_2 m\le\frac n2-\frac{M\log_2 M}{2^{n+1}}.
+\]
+\end{theorem}
+
+For example the first criterion covers all partitions into up to
+$1217$ blocks on $40$ points. The theorem treats the sparse end of the
+range of possible block counts.
+
+\section{Witnesses for the moves}
+
+For each block let $U$ be the union of its members. For a nonempty
+subset $S$, write $U(S)$ for the union associated with the block containing
+$S$. Place $\varnothing$ in the block containing $V$, so that
+$U(\varnothing)=V$. This convention is used only in counting.
+Define
+\[
+ \mathcal F_x=\{S\subseteq V:x\in U(S)\setminus S\},\qquad
+ W=\sum_{x\in V}|\mathcal F_x|.
+\]
+A nonempty member of $\mathcal F_x$ is a witness available after
+starting at $x$: it avoids $x$, and the block containing it is active
+because its union contains $x$. Each $\mathcal F_x$ also contains
+$\varnothing$ for the counting argument.
+
+\begin{lemma}\label{lem:lower}
+If $m>1$, then $W>2^n(n/2-\log_2 m)$.
+\end{lemma}
+
+\begin{proof}
+Write $a_i$ for the number of subsets in block $i$ after assigning
+$\varnothing$, and $d_i=n-|U_i|$ for its codimension.
+Every subset in block $i$ lies in $U_i$, so
+$a_i\le 2^{n-d_i}$. For every block other than the block containing $V$,
+the empty set is absent and the inequality is strict. The positive
+weights $p_i=a_i/2^n$ sum to $1$. Taking logarithms of the size bound
+and averaging yields
+\[
+ \sum_i p_i d_i<\sum_i p_i\log_2(1/p_i)
+       \le\log_2\Big(\sum_i p_i/p_i\Big)=\log_2 m,
+\]
+where the second inequality is concavity of the logarithm.
+Counting $(x,S)$ first by $S$ gives
+\[
+ W=\sum_{S\subseteq V}(|U(S)|-|S|)
+   =n2^{n-1}-\sum_i a_i d_i.
+\]
+Here the size sum over all subsets is $n2^{n-1}$ because each point lies
+in exactly $2^{n-1}$ subsets. The claimed strict bound follows.
+\end{proof}
+
+For a family of subsets of a finite set $X$, call $T\subseteq X$
+shattered if every subset of $T$ occurs as the intersection of $T$
+with a member of the family. The number of members is at most the
+number of shattered sets. For completeness, split the family on one
+coordinate and project the two layers to families $A,B$ on a smaller
+set. A set shattered by $A\cup B$ is shattered by the original family.
+A set shattered by $A\cap B$ becomes shattered on adjoining the split
+coordinate, since each trace exists in both layers. These two
+collections of shattered sets are disjoint because only the second
+uses the split coordinate. Induction gives at least
+$|A\cup B|+|A\cap B|=|A|+|B|$ shattered sets. On an empty ground
+set an empty family shatters no set and the family
+$\{\varnothing\}$ shatters one.
+
+If $\mathcal F_x$ shatters $T\subseteq V\setminus\{x\}$, start at $x$
+and for each $y\in T$ in any order choose a witness whose intersection
+with $T$ is $\{y\}$. This witness is nonempty, avoids $x$ and earlier
+points of $T$, and is in a block active since the first move. Thus
+$\{x\}\cup T$ is reachable. For $T=\varnothing$ that statement is the
+first free move. The empty set cannot supply a move, and appears
+only as a possible empty trace.
+
+Let $\mathcal D=\{P':P'\subseteq P\text{ for some reachable }P\}$.
+It is downward closed, meaning it contains every subset of each of its
+members. The map $(x,T)\mapsto(\{x\}\cup T,x)$ from shattered pairs
+is injective because $T$ is recovered by deleting $x$. Applying the
+shattered-set bound to each $\mathcal F_x$ proves
+\begin{equation}\label{eq:w-rank}
+  W\le\sum_{P\in\mathcal D}|P|.
+\end{equation}
+
+\section{Bounding the rank sum}
+
+\begin{lemma}\label{lem:rank}
+A nonempty downward closed family of $a$ subsets of a finite set
+satisfies $\sum_{P\in\mathcal D}|P|\le a\log_2(a)/2$.
+\end{lemma}
+
+\begin{proof}
+Use induction on the ground set size, starting with the family
+$\{\varnothing\}$ on the empty set. Split along a coordinate and let
+$a_0,a_1$ be the sizes of the missing and present layers after
+projection. Both layers are downward closed, and the second is
+contained in the first, so $a_1\le a_0$. The induction bound,
+including $0\log_2 0=0$ for an empty layer, gives a total at most
+$(a_0\log_2 a_0+a_1\log_2 a_1)/2+a_1$.
+With $u=a_1/(a_0+a_1)\in[0,1/2]$, the difference between
+$a\log_2 a$ and $a_0\log_2 a_0+a_1\log_2 a_1$ is $a h(u)$,
+where $h(u)=-u\log_2 u-(1-u)\log_2(1-u)$. The function is concave
+since its second derivative on $(0,1)$ is
+$-1/(\ln(2)\,u(1-u))$. From $h(0)=0$ and $h(1/2)=1$, concavity
+gives $h(u)\ge 2u$. Therefore the difference is at least $2a_1$,
+which completes the induction.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+For $m=1$ any terminal play reaches the required score, because the
+block containing $V$ is active from the first move. If $q\le2$, each
+block is active on at least one of the covering terminal sets: pick
+a point in one of its nonempty members and use a covering terminal
+set containing that point. The sum of the at most two scores is at
+least $m$, so one score is at least $\lceil m/2\rceil$.
+
+Assume $m>1$ and $q\ge3$. No $q-1$ members of $\mathcal D$ cover $V$,
+because each extends first to a reachable set and then to a reachable
+terminal set. The union of $\mathcal D$ is $V$, since it includes every
+singleton. Brace and Daykin's finite covering theorem~\cite{bd},
+applied to $V$, $\mathcal D$ and the cover size $q-1$ with $n>q-1>1$,
+gives $|\mathcal D|\le M$. By \eqref{eq:w-rank} and
+Lemma~\ref{lem:rank}, $W\le M\log_2 M/2$; here $a\log_2 a$ is
+increasing for $a\ge1$. The stated inequality for $\log_2 m$
+then makes the strict lower bound in Lemma~\ref{lem:lower}
+larger than that upper bound, a contradiction.
+
+For the first condition one can use only the prohibition of two
+covering members. For each complementary pair $P,V\setminus P$
+at most one belongs to $\mathcal D$, so
+$|\mathcal D|\le 2^{n-1}$ and $W\le (n-1)2^{n-2}$ by the same
+rank bound. If $m^4\le2^{n+1}$, then $\log_2 m\le(n+1)/4$,
+so Lemma~\ref{lem:lower} gives $W>(n-1)2^{n-2}$.
+Thus $q\ge3$ is impossible in this range, and the case $q\le2$
+supplies the winning terminal play.
+\end{proof}
+
+\section{The fifteen-point case}
+
+\begin{theorem}\label{thm:fifteen}
+Wiesner's conjecture holds on fifteen points, for every block count.
+Together with the earlier fourteen-point result~\cite{fourteen},
+it holds for every nonempty ground set of size at most fifteen.
+\end{theorem}
+
+Throughout this section $n=15$, $N=2^{15}-1$, and
+$W^\circ=W-n$ counts move witnesses excluding the auxiliary empty set.
+A prefix of length $k$ leaves at most $2^{15-k}-1$ inactive blocks:
+each inactive block has a distinct nonempty member inside the remaining
+points. Thus $k$ steps suffice for $m\ge T_k=2^{16-k}-2$.
+
+If no $k$-point prefix is reachable, where $3\le k\le15$,
+then $\mathcal F_x\setminus\{\varnothing\}$ shatters no set $T$
+of cardinality $k-2$. Its singleton traces would allow $T$ to be
+chosen after $x$, and its empty trace would supply a further point
+from a nonempty witness avoiding $\{x\}\cup T$. The same reasoning
+excludes all larger shattered sets, since shattering passes to subsets.
+The shattered-set bound therefore gives
+$W^\circ\le15\sum_{j=0}^{k-3}\binom{14}{j}$.
+
+At most $m$ members have distance zero from the union of their
+block, since each block can contain its union only once. There are
+at most $15m$ members at distance one, since they arise by deleting
+one point from a block union. Hence
+\[
+ W^\circ\ge N-m,\qquad
+ W^\circ\ge 2N-17m.
+\]
+If $m\ge T_2=16382$ and the partition has a block with two members,
+order them as $A,B$ with $A\setminus B\ne\varnothing$. Start at a
+point of $A\setminus B$ and move to a point of $B$. Otherwise all
+blocks are singletons and the first move activates $2^{14}$
+of the $2^{15}-1$ blocks. For the intervals below, the lower bound
+exceeds the upper bound for a missing $k$-point prefix. The first
+five lower bounds use $N-m$ at the upper endpoint, and the last
+uses $2N-17m$. This settles $m\ge254$.
+\[
+\begin{array}{c|r|r|r}
+k & \text{block count }m& \text{lower bound for }W^\circ&
+                         \text{upper bound if no such prefix}\\\hline
+3 &8190\text{--}16381 &16386&15\\
+4 &4094\text{--}8189  &24578&225\\
+5 &2046\text{--}4093  &28674&1590\\
+6 &1022\text{--}2045  &30722&7050\\
+7 &510\text{--}1021   &31746&22065\\
+8 &254\text{--}509    &56881&52095
+\end{array}
+\]
+
+\subsection{Four or more covering terminals}
+
+Suppose $m\le253$ and every terminal activates at most
+$t=\lceil m/2\rceil-1=\lfloor(m-1)/2\rfloor$ blocks.
+Theorem~\ref{thm:main} gives $q\ge3$. If $q\ge5$, no four members
+of $\mathcal D$ cover $V$. The Brace--Daykin bound with cover size
+four gives $|\mathcal D|\le6\cdot2^{10}=6144<2^{13}$.
+By Lemma~\ref{lem:rank}, $W^\circ\le W<39936$, whereas
+$W^\circ\ge 2N-17m\ge61233$. This excludes $q\ge5$.
+
+Fix a minimum cover $J_1,\dots,J_q$ by reachable terminal sets.
+For a nonempty member $S$ define its signature as
+$I(S)=\{i:S\cap J_i\ne\varnothing\}$. All members of a block have
+the same signature, since a terminal meeting one member and missing
+another would allow a further move. Each $J_i$ has a private point
+within the cover, or the cover would still work after deleting $J_i$.
+Hence a block of signature $I$ has union of size at most $15-q+|I|$:
+it omits at least one distinct private point for each index outside
+$I$. The sum of signature sizes over all blocks is at most $qt$,
+because each term counts exactly the terminals in the cover that
+activate that block.
+
+If $q=4$, then $|\mathcal D|\le5\cdot2^{11}=10240$
+by Brace--Daykin with cover size three. Since
+$10240<2^{27/2}$ by squaring, $W^\circ\le W<69120$.
+For a block whose union has size $s$, its members at distance
+$d=0,1,2$ number at most $\binom{s}{d}$, since each arises by
+deleting $d$ points from the union. Thus the difference below
+$3$ contributed by the block is at most $3+2s+\binom{s}{2}$.
+It is an increasing function of $s$, has value $93$ at $s=12$,
+and its increment from $s$ to $s+1$ is $s+2\le16$ for
+$12\le s\le14$. Since $s\le12+(|I|-1)$, the original witness count
+satisfies
+\[
+ W^\circ\ge 3N-93m-16(4t-m)
+ \ge 3N-109m+32\ge70756.
+\]
+The middle bound uses $4t\le2m-2$. This excludes $q=4$.
+
+\subsection{Three covering terminals}
+
+Since $q=3$, there are seven possible nonempty signatures.
+Let $\tau(x)=\{i:x\in J_i\}$. Define
+$V_I=\{x:\tau(x)\subseteq I\}$. All members of signature $I$ lie
+in $V_I$. The set $V_I$ itself has signature $I$ since it contains
+a private point for every $i\in I$. Use the block containing $V_I$
+as a base block for $I$. Each terminal labels four base blocks.
+Thus with $E=m-7$ extra blocks and $c=t-4$ extra blocks allowed
+per terminal, we have $E\le3c$. This inequality entails
+$3t-m\ge5$, impossible for $m\le12$ since $t\le(m-1)/2$.
+
+Moreover, for any three distinct labels $i,j,h$, let $a_i$ count
+the blocks of signature $\{i\}$ and let $b$ count the blocks
+whose signatures contain both $j,h$. The combined score of
+$J_j,J_h$ is $m-a_i+b$, so $a_i\ge m-2t+b\ge3$.
+Indeed $m-2t\ge1$, and signatures $\{j,h\}$ and $\{1,2,3\}$
+both occur. This forces at least two points of each singleton
+type, since the members of signature $\{i\}$ are the nonempty
+subsets of that type. We can therefore start with two copies of
+each singleton type and enumerate the nine remaining types as a
+multiset of nonempty subsets of $\{1,2,3\}$. The program keeps one
+multiset per permutation of the terminal labels, testing directly
+which is lexicographically first. Burnside's lemma checks the count
+$(5005+3\cdot245+2\cdot10)/6=960$. The identity fixes
+$\binom{15}{6}=5005$ multisets. A transposition has three fixed types
+and two cycles of length two, giving the coefficient of $x^9$ in
+$(1-x)^{-3}(1-x^2)^{-2}$, namely $245$. A three-cycle has one fixed
+type and two cycles of length three, giving coefficient $10$ in
+$(1-x)^{-1}(1-x^3)^{-2}$.
+
+For each profile and $13\le m\le253$, the program verifies that the
+witness count cannot satisfy both the upper and the lower bounds
+below. It takes $k$ to be the least positive length with
+$2^{15-k}-1\le\lfloor m/2\rfloor$. It discards any profile with a
+covering terminal of size at least $k$, because that terminal
+already attains the target. Otherwise shattered sets for the
+nonempty witnesses have size at most $k-3$. For a start $x$, such a
+set $T$ cannot contain $J_i\setminus\{x\}$ for any
+$i\in\tau(x)$: the signature of any witness contains $i$, so every
+witness intersects $J_i$. The count of admissible pairs $(x,T)$
+in each size is found by inclusion--exclusion over these forbidden
+containments. If selected containments force $u$ points of $T$,
+there are $\binom{14-u}{|T|-u}$ choices, interpreted as zero if
+$|T|<u$.
+
+There is also a bound on the number of distinct residual sets
+$Q=V\setminus(\{x\}\cup T)$ from shattered pairs. Each corresponding
+prefix is reachable. Two disjoint residuals would give two
+reachable prefixes covering $V$, and extending them to terminal
+sets would contradict $q=3$. For a fixed $d=|T|$ the residuals have
+size $s=14-d$. When $2s\le15$, the Erdős--Ko--Rado theorem~\cite{ekr}
+bounds their number by $\binom{14}{s-1}$. For each residual, its
+complement has $d+1$ possible marked starts. Thus the contribution
+of size $d$ to the upper bound on $W^\circ$ is at most the smaller
+of the inclusion--exclusion count and $(d+1)\binom{14}{s-1}$ when
+$2s\le15$; otherwise we use the inclusion--exclusion count.
+The sum over $0\le d\le k-3$ bounds $W^\circ$, as does
+$(15-1)2^{15-2}$ from Lemma~\ref{lem:rank} and the complementary
+pair argument.
+
+\subsection{Computing the lower bound for three terminals}
+
+Let $C_I$ be the number of members of signature $I$ and $B_I$ their
+sum of distances from $V_I$. Inclusion--exclusion computes their
+size histogram: there are $\binom{|V_L|}{j}$ sets of size $j$ whose
+signatures are contained in $L$, so the number of signature $I$
+and size $j$ is
+$\sum_{L\subseteq I}(-1)^{|I|-|L|}\binom{|V_L|}{j}$.
+The base block's union is $V_I$. Write $e_I$ for the number of
+extra blocks with signature $I$. Then
+\[
+ \sum_I e_I=E,\qquad
+ e_I\le\min(C_I-1,c),\qquad
+ \sum_{I\ni i}e_I\le c,\qquad
+ \sum_I(|I|-1)e_I\le D=3c-E.
+\]
+The last inequality follows by summing the three label constraints
+and subtracting $E$. These inequalities provide the capacity
+screen. The total number of available slots must reach $E$,
+and the slots outside any label together with its budget $c$
+must also reach $E$. The minimum rank cost of $E$ slots must
+be at most $D$.
+
+We bound the savings from $B_I$ when there are $e$ extra blocks.
+Write $A_I(j)$ for the number of members of signature $I$ at
+distance at most $j$ from $V_I$. From any single block with union
+$U\subseteq V_I$, members at distance at most $j$ from $U$ inject
+into this set by $S\mapsto S\cup(V_I\setminus U)$: their signature is
+unchanged, and intersecting with $U$ recovers $S$. Summing distances
+by integer tails, the actual total distance for signature $I$ is
+at least $\sum_{j=0}^{|V_I|-1}\max(0,C_I-(e+1)A_I(j))$.
+
+A second bound uses positive association~\cite{harris}.
+Let $\delta_b=|V_I|-|U_b|$ for extra block unions $U_b$.
+The saving for a member is at most the largest $\delta_b$ for
+which it lies in $U_b$, with value zero if none applies.
+Take a uniformly random subset $S$ of $V_I$. Its having
+signature $I$ and each event $S\not\subseteq U_b$ are increasing
+events in the independent membership coordinates. Harris's
+inequality says that the probability of their intersection is
+at least the product of the probabilities. For each threshold
+$h\ge1$, apply it with $\{b:\delta_b\ge h\}$ and divide by the
+positive probability of signature $I$. Since
+$\Pr(S\not\subseteq U_b)=1-2^{-\delta_b}$, the conditional
+probability of saving at least $h$ is at most
+$1-\prod_{\delta_b\ge h}(1-2^{-\delta_b})$.
+This is the tail probability of the maximum of independent
+variables taking value $\delta_b$ with probability $2^{-\delta_b}$
+and zero otherwise. Summing over $h$ bounds the mean saving.
+
+Let $F(e,d)$ be the largest mean of this maximum over at most
+$e$ independent variables of depths at most $d$.
+It has boundary $F(0,d)=F(e,0)=0$. A list either avoids depth $d$,
+or contains a depth-$d$ trial, which wins with value $d$ when it
+succeeds and leaves the other maximum when it fails. Thus
+\[
+ F(e,d)=\max\{F(e,d-1),\ d2^{-d}+(1-2^{-d})F(e-1,d)\}.
+\]
+The verifier scales by $2^{20}$ and rounds upward at each division.
+All recursion coefficients are nonnegative, so this gives an upper
+bound throughout. Each actual saving is an integer. The verifier
+takes $G_I(e)$ as the smaller of the distance-tail bound on savings
+and the rounded-down product of $C_I$ with this upper bound on
+$F(e,|V_I|)$, with $G_I(0)=0$.
+
+For a trial price $\rho\ge0$, list the first $\min(C_I-1,c)$
+increments $G_I(j)-G_I(j-1)$ for each signature, truncating the
+list further at $\lfloor D/(|I|-1)\rfloor$ for $|I|>1$.
+Subtract $\rho(|I|-1)$ from every listed value. Any actual
+choice of the $e_I$ uses $E$ listed increments, and the cost
+deducted is at most $\rho D$. Thus the sum of the $E$ largest
+adjusted values plus $\rho D$ bounds total savings.
+Subtract it from $\sum_I B_I$ to give a lower bound on
+$W^\circ$. Trying several fixed integer prices preserves the
+validity of every bound regardless of whether the increments
+are monotone. For all $49{,}585$ profile/block-count pairs
+passing the capacity screen, the exact Python verifier finds
+a contradiction. This concludes the proof of
+Theorem~\ref{thm:fifteen}.
+
+\section{Reproducibility and acknowledgments}
+
+Run \texttt{python3 verify\_fifteen.py} for the fifteen-point certificate. The other Python script, \texttt{verify.py}, enumerates all partitions through three
+points and tests additional partitions through eight. It searches
+the reachable states using the original move rule and compares the
+witness counts, shattered sets, and rank sums. All checks use
+integer arithmetic. The covering-based criterion can be tested as
+$m^{2^{q+1}} M^{q+1}\le 2^{n2^q}$, obtained by multiplying the logarithmic
+inequality by $2^{q+1}$ and exponentiating base $2$.
+
+Zhang Weizhi initiated and directed the investigation. OpenAI Codex
+developed the argument, wrote and ran the verifier, and drafted the
+notes. The mathematical argument and code are available for independent
+checking. Independent human review has not been recorded.
+
+\begin{thebibliography}{9}
+\bibitem{wiesner} F. Wiesner, \emph{Improved conjecture about partitions of the powerset without the empty set}, MathOverflow question 455120, 2023. \href{https://mathoverflow.net/questions/455120}{Question}.
+\bibitem{bd} A. Brace and D. E. Daykin, \emph{A finite set covering theorem}, Bulletin of the Australian Mathematical Society 5 (1971), 197--202. \href{https://doi.org/10.1017/S0004972700047067}{DOI}.
+\bibitem{fourteen} W. Zhang, \emph{The fourteen-point case of the powerset partition game}, 2026. \href{https://github.com/Thaumy810975/powerset-partition-game-fourteen/tree/36358632c6afc05950164a4bfaecbc353f1fc104}{Proof and certificate}.
+\bibitem{ekr} P. Erdős, C. Ko and R. Rado, \emph{Intersection theorems for systems of finite sets}, Quarterly Journal of Mathematics 12 (1961), 313--320. \href{https://doi.org/10.1093/qmath/12.1.313}{DOI}.
+\bibitem{harris} T. E. Harris, \emph{A lower bound for the critical probability in a certain percolation process}, Proceedings of the Cambridge Philosophical Society 56 (1960), 13--20. \href{https://doi.org/10.1017/S0305004100034241}{DOI}.
+\end{thebibliography}
+\end{document}
